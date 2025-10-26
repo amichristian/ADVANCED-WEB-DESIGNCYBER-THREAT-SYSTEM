@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Threat Sources - Cyber</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header>
+  <div class="container header-container">
+    <div class="logo-title">
+      <img src="logo.png" alt="Cyber Logo" class="logo" />
+      <h1>Cyber Threat Notification System</h1>
+    </div>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="threatnotification.html">Threat Notifications</a></li>
+        <li><a href="threatsources.html">Threat Sources</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+
+  <!-- Hero image -->
+  <div class="card">
+    <img src="Cybersecurity.jpg" alt="Cybersecurity illustration" class="img-fluid">
+  </div>
+
+  <!-- Search -->
+  <div class="card">
+    <h2>🔍 Search Threat Sources</h2>
+    <input type="text" id="searchSource" placeholder="Search by type or location..." onkeyup="applySearch()">
+  </div>
+
+  <!-- Sources container -->
+  <div id="sourcesContainer"></div>
+
+  <!-- Opinions -->
+  <div class="card">
+    <div class="opinions-row">
+      <div class="opinion-card">
+        <p>"Identifying threat sources early reduces potential damage. Collaboration across sectors is essential."</p>
+        <p class="author">- CISA Report, <cite>Cyber Threat Intelligence Bulletin, 2024</cite></p>
+      </div>
+      <div class="opinion-card">
+        <p>"Proactive detection of threats from external and internal sources is key for national security."</p>
+        <p class="author">- National Security Expert, <cite>Global Security Journal, 2023</cite></p>
+      </div>
+      <div class="opinion-card">
+        <p>"Awareness of potential cyber threat sources allows organizations to implement better defenses."</p>
+        <p class="author">- Cybersecurity Analyst, <cite>National Cybersecurity Review, 2024</cite></p>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  <div class="footer-container">
+    <div class="footer-logo">
+      <h2>Cyber</h2>
+      <p>Empowering Cybersecurity Awareness</p>
+    </div>
+    <div class="footer-socials">
+       <a href="#"><img src="icons/instagram.png" alt="Instagram"></a>
+      <a href="#"><img src="icons/facebook.png" alt="Facebook"></a>
+      <a href="mailto:contact@cyber.com"><img src="icons/gmail.png" alt="Email"></a>
+    </div>
+  </div>
+  <p class="footer-bottom">© 2025 Cyber. All rights reserved.</p>
+</footer>
+
+<script>
+  // Simulated ThreatSources data
+  const sources = [
+    { type: "Nation State", location: "USA", description: "Hostile government group attempting disruption of national services." },
+    { type: "Hackers", location: "Europe", description: "Individual hacker group targeting financial institutions." },
+    { type: "Insider Threat", location: "Asia", description: "Employee abusing access to steal sensitive information." },
+    { type: "Malware Botnet", location: "Global", description: "Automated botnet spreading malware worldwide." }
+  ];
+
+  const container = document.getElementById("sourcesContainer");
+
+  function renderSources() {
+    container.innerHTML = "";
+    sources.forEach(source => {
+      const div = document.createElement("div");
+      div.className = "card source-card";
+      div.setAttribute("data-type", source.type);
+      div.setAttribute("data-location", source.location);
+      div.innerHTML = `
+        <h3>${source.type}</h3>
+        <p>Source: ${source.description}</p>
+        <p>Location: ${source.location}</p>
+      `;
+      container.appendChild(div);
+    });
+  }
+
+  function applySearch() {
+    const query = document.getElementById("searchSource").value.toLowerCase();
+    const cards = document.querySelectorAll(".source-card");
+    cards.forEach(card => {
+      const type = card.getAttribute("data-type").toLowerCase();
+      const location = card.getAttribute("data-location").toLowerCase();
+      if (type.includes(query) || location.includes(query) || query === "") {
+        card.style.display = "block";
+      } else {
+        card.style.display = "none";
+      }
+    });
+  }
+
+  renderSources();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Threat Notifications - Cyber</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header>
+  <div class="container header-container">
+    <div class="logo-title">
+      <img src="logo.png" alt="Cyber Logo" class="logo" />
+      <h1>Cyber Threat Notification System</h1>
+    </div>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="threatnotification.html">Threat Notifications</a></li>
+        <li><a href="threatsources.html">Threat Sources</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+
+  <!-- Hero image -->
+  <div class="card">
+    <img src="Cybersecurity.jpg" alt="Cybersecurity illustration" class="img-fluid">
+  </div>
+
+  <!-- Filters -->
+  <div class="card">
+    <h2>🔍 Filter Notifications</h2>
+    <select id="filterSeverity" onchange="applyFilter()">
+      <option value="all">All Severities</option>
+      <option value="low">Low</option>
+      <option value="medium">Medium</option>
+      <option value="high">High</option>
+    </select>
+
+    <select id="filterStatus" onchange="applyFilter()">
+      <option value="all">All Statuses</option>
+      <option value="new">New</option>
+      <option value="in-progress">In Progress</option>
+      <option value="resolved">Resolved</option>
+    </select>
+  </div>
+
+  <!-- Notifications -->
+  <div id="notificationsContainer"></div>
+
+  <!-- Opinions -->
+  <div class="card">
+    <div class="opinions-row">
+      <div class="opinion-card">
+        <p>"Timely notification of threats helps organizations respond faster and reduce damage."</p>
+        <p class="author">- Cybersecurity Analyst, <cite>National Cybersecurity Review, 2024</cite></p>
+      </div>
+      <div class="opinion-card">
+        <p>"Monitoring threats and filtering by severity ensures that high-risk attacks are prioritized."</p>
+        <p class="author">- Security Expert, <cite>Global Security Journal, 2023</cite></p>
+      </div>
+      <div class="opinion-card">
+        <p>"Alerts and notifications should be actionable to help IT teams mitigate potential harm."</p>
+        <p class="author">- CISA Report, <cite>Cyber Threat Intelligence Bulletin, 2024</cite></p>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  <div class="footer-container">
+    <div class="footer-logo">
+      <h2>Cyber</h2>
+      <p>Empowering Cybersecurity Awareness</p>
+    </div>
+    <div class="footer-socials">
+      <a href="#"><img src="icons/instagram.png" alt="Instagram"></a>
+      <a href="#"><img src="icons/facebook.png" alt="Facebook"></a>
+      <a href="mailto:contact@cyber.com"><img src="icons/gmail.png" alt="Email"></a>
+    </div>
+  </div>
+  <p class="footer-bottom">© 2025 Cyber. All rights reserved.</p>
+</footer>
+
+<script>
+  // Simulated ThreatNotifications data
+  const notifications = [
+    { title: "Ransomware Detected", description: "A ransomware attack targeted the finance department, encrypting sensitive files.", severity: "high", status: "new" },
+    { title: "Phishing Email Reported", description: "Multiple users received phishing emails attempting credential theft.", severity: "medium", status: "in-progress" },
+    { title: "Unauthorized Login Attempt Blocked", description: "An unauthorized login attempt was detected and blocked on the admin account.", severity: "low", status: "resolved" },
+    { title: "Malware Detected", description: "Malware was found on an internal system during routine scanning.", severity: "high", status: "in-progress" },
+  ];
+
+  const container = document.getElementById("notificationsContainer");
+
+  function renderNotifications() {
+    container.innerHTML = "";
+    notifications.forEach(notif => {
+      const div = document.createElement("div");
+      div.className = "card notification-card";
+      div.setAttribute("data-severity", notif.severity);
+      div.setAttribute("data-status", notif.status);
+      div.innerHTML = `
+        <h3>${notif.title}</h3>
+        <p>Description: ${notif.description}</p>
+        <p>Severity: ${capitalize(notif.severity)} | Status: ${capitalize(notif.status)}</p>
+      `;
+      container.appendChild(div);
+    });
+  }
+
+  function applyFilter() {
+    const severity = document.getElementById("filterSeverity").value;
+    const status = document.getElementById("filterStatus").value;
+    const cards = document.querySelectorAll(".notification-card");
+    cards.forEach(card => {
+      const cardSeverity = card.getAttribute("data-severity");
+      const cardStatus = card.getAttribute("data-status");
+      if ((severity === "all" || cardSeverity === severity) &&
+          (status === "all" || cardStatus === status)) {
+        card.style.display = "block";
+      } else {
+        card.style.display = "none";
+      }
+    });
+  }
+
+  function capitalize(str) {
+    return str.charAt(0).toUpperCase() + str.slice(1);
+  }
+
+  renderNotifications();
+</script>
+
+</body>
+</html>

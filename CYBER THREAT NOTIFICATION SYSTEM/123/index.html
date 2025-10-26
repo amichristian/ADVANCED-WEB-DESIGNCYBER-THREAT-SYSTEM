@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cyber Threat Notification System</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header>
+  <div class="container header-container">
+    <div class="logo-title">
+      <img src="logo.png" alt="Cyber Logo" class="logo" />
+      <h1>Cyber Threat Notification System</h1>
+    </div>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="threatnotification.html">Threat Notifications</a></li>
+        <li><a href="threatsources.html">Threat Sources</a></li>
+        <li><a href="#" id="logoutLink" style="display:none;">Logout</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+
+  <section id="loginSection" class="card">
+    <h2>🔐 Login</h2>
+    <form id="loginForm">
+      <div class="form-group">
+        <label for="username">Username:</label>
+        <input type="text" id="username" required>
+      </div>
+      <div class="form-group">
+        <label for="password">Password:</label>
+        <input type="password" id="password" required>
+      </div>
+      <button class="btn" type="submit">Login</button>
+    </form>
+    <p><strong>Default credentials:</strong> <code>admin / admin123</code></p>
+  </section>
+
+  <section id="dashboardSection" class="card" style="display:none;">
+    <h2>👋 Welcome, <span id="userName"></span></h2>
+
+    <div class="card">
+      <h2>CYBER THREAT</h2>
+      <img src="Cybersecurity.jpg" alt="Security illustration" class="img-fluid">
+      <p>This dashboard helps you simulate and monitor cyber threats in a secure, offline environment.</p>
+    </div>
+
+    <div class="card">
+      <p>Your dashboard shows simulated notifications, sources, and threat summaries.</p>
+    </div>
+
+    <div class="card">
+      <div class="opinions-row">
+        <div class="opinion-card">
+          <p>"Sophisticated cyber actors and nation-states exploit vulnerabilities in software and infrastructure to steal sensitive information and disrupt essential services."</p>
+          <p class="author">- Cybersecurity Analyst, <cite>National Cybersecurity Review, 2024</cite></p>
+        </div>
+        <div class="opinion-card">
+          <p>"Even small cyber-attacks can escalate into major security incidents if not detected and mitigated quickly."</p>
+          <p class="author">- National Security Expert, <cite>Global Security Journal, 2023</cite></p>
+        </div>
+        <div class="opinion-card">
+          <p>"Protecting cyberspace is everyone’s responsibility—from individuals maintaining secure passwords to large organizations implementing robust cybersecurity frameworks."</p>
+          <p class="author">- CISA Report, <cite>Cyber Threat Intelligence Bulletin, 2024</cite></p>
+        </div>
+      </div>
+    </div>
+
+  </section>
+</main>
+
+<footer>
+  <div class="footer-container">
+    <div class="footer-logo">
+      <h2>Cyber</h2>
+      <p>Empowering Cybersecurity Awareness</p>
+    </div>
+    <div class="footer-socials">
+        <a href="#"><img src="icons/instagram.png" alt="Instagram"></a>
+      <a href="#"><img src="icons/facebook.png" alt="Facebook"></a>
+      <a href="mailto:contact@cyber.com"><img src="icons/gmail.png" alt="Email"></a>
+    </div>
+  </div>
+  <p class="footer-bottom">© 2025 Cyber. All rights reserved.</p>
+</footer>
+
+<script>
+  const users = [
+    { username: "admin", password: "admin123" },
+    { username: "hod", password: "hod123" },
+    { username: "finance", password: "finance123" },
+    { username: "lecturer", password: "ami123" }
+  ];
+
+  document.addEventListener("DOMContentLoaded", () => {
+    const user = localStorage.getItem("user");
+    if(user){ showDashboard(user); }
+  });
+
+  document.getElementById("loginForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    const username = document.getElementById("username").value.trim();
+    const password = document.getElementById("password").value.trim();
+    const validUser = users.find(u => u.username===username && u.password===password);
+    if(validUser){
+      localStorage.setItem("user", username);
+      showDashboard(username);
+    } else {
+      alert("Invalid credentials. Please try again.");
+    }
+  });
+
+  function showDashboard(user){
+    document.getElementById("loginSection").style.display="none";
+    document.getElementById("dashboardSection").style.display="block";
+    document.getElementById("userName").textContent=user;
+    document.getElementById("logoutLink").style.display="inline";
+  }
+
+  document.getElementById("logoutLink").addEventListener("click", function(e){
+    e.preventDefault();
+    localStorage.removeItem("user");
+    location.reload();
+  });
+</script>
+
+</body>
+</html>
